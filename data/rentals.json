@@ -1,0 +1,11 @@
+[
+    {
+        "id": 1,
+        "equipment_id": 1,
+        "client_id": 1,
+        "quantity": 2,
+        "start_date": "2026-09-12",
+        "end_date": "2026-09-21",
+        "is_closed": false
+    }
+]
