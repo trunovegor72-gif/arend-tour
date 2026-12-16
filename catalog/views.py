@@ -31,7 +31,10 @@ def catalog(request):
         free=F("total_count") - Sum("rentals__quantity", filter=busy, default=0),
     ).filter(free__gt=0)
     if query:
-        items = items.filter(Q(name__icontains=query) | Q(name__icontains=query.capitalize()))
+        items = items.filter(
+            Q(name__icontains=query) | Q(name__icontains=query.lower())
+            | Q(name__icontains=query.capitalize())
+        )
     if category:
         items = items.filter(category=category)
     items = items.order_by(orders.get(sort, "name"), "pk")

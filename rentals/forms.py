@@ -11,7 +11,7 @@ ORDERS = {
 
 
 class RentalFilterForm(forms.Form):
-    q = forms.CharField(label="Поиск", max_length=80, required=False)
+    q = forms.CharField(label="Снаряжение", max_length=80, required=False)
     status = forms.ChoiceField(label="Статус", required=False,
                                choices=[("", "Все")] + Rental.Status.choices)
     sort = forms.ChoiceField(label="Сортировка", required=False,
@@ -22,9 +22,11 @@ class RentalFilterForm(forms.Form):
             return rows.none()
         query = self.cleaned_data["q"]
         if query:
-            rows = rows.filter(Q(equipment__name__icontains=query)
-                               | Q(equipment__category__icontains=query)
-                               | Q(equipment__name__icontains=query.capitalize()))
+            rows = rows.filter(
+                Q(equipment__name__icontains=query) | Q(equipment__name__icontains=query.lower())
+                | Q(equipment__name__icontains=query.capitalize())
+                | Q(equipment__category__icontains=query.capitalize())
+            )
         status = self.cleaned_data["status"]
         if status:
             rows = rows.filter(status=status)
