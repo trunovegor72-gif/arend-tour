@@ -33,3 +33,5 @@
 контейнеризация приложения;
 настройка CI/CD.
 ПР2. Запуск из корня: python -m pr2.main. Данные в data/*.json. Модуль rental.py отвечает за выдачу и возврат, storage.py — за чтение и запись. Проверка: python -m pytest tests.
+
+ПР3. Запуск: python main.py. В models.py описаны Equipment, Client и Rental. Аренда от семи суток даёт скидку 10 %. Загрузка и сохранение объектов в JSON — в storage.py.

@@ -1,61 +1,130 @@
-from datetime import date
+from typing import List
 
-equipment = "Палатка 123"
-category = "Палатки"
-price_per_day = 450.0
-total_count = 5
-available_count = 3
+from models import (
+    Client,
+    Equipment,
+    Rental,
+    close_rental,
+    create_rental,
+    filter_by_category,
+    find_client_by_id,
+    find_equipment,
+    find_equipment_by_id,
+    show_availability,
+    show_clients,
+    show_equipment,
+    show_rentals,
+)
+from storage import (
+    load_clients,
+    load_equipment,
+    load_rentals,
+    save_clients,
+    save_equipment,
+    save_rentals,
+)
 
-client = "Иванов Иван Иванович"
-quantity = 2
-start_date = date(2026, 9, 12)
-end_date = date(2026, 9, 21)
-return_date = date(2026, 9, 23)
-
-
-def check_availability(available, requested):
-    if available == 0:
-        return "Нет в наличии"
-    if available < requested:
-        return "Доступно только " + str(available) + " шт."
-    return "Доступно " + str(available) + " шт."
-
-
-def calculate_cost(price, count, days):
-    cost = price * count * days
-    return round(cost, 2)
-
-
-def calculate_penalty(price, count, end, returned):
-    overdue = (returned - end).days
-    if overdue > 0:
-        return round(price * count * overdue * 1.5, 2)
-    return 0
+EQUIPMENT_FILE = "data/equipment.json"
+CLIENTS_FILE = "data/clients.json"
+RENTALS_FILE = "data/rentals.json"
 
 
-def get_status(end, returned):
-    if returned > end:
-        return "просрочена"
-    return "завершена"
+def input_int(message: str) -> int:
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print("Нужно ввести целое число.")
 
 
-days = (end_date - start_date).days
-cost = calculate_cost(price_per_day, quantity, days)
-deposit = int(cost * 0.3)
-penalty = calculate_penalty(price_per_day, quantity, end_date, return_date)
-status = get_status(end_date, return_date)
+def create_new_rental(
+    rentals: List[Rental],
+    items: List[Equipment],
+    clients: List[Client],
+) -> None:
+    equipment_id = input_int("ID оборудования: ")
+    equipment = find_equipment_by_id(items, equipment_id)
+    if equipment is None:
+        print("Оборудование не найдено.")
+        return
 
-print("Оборудование:", equipment, "(" + category + ")")
-print("Тариф:", price_per_day, "руб. в сутки")
-print(check_availability(available_count, quantity))
-print()
-print("Клиент:", client)
-print("Аренда с", start_date, "по", end_date, "-", days, "суток")
-print("Количество:", quantity, "шт.")
-print("Стоимость аренды:", cost, "руб.")
-print("Залог:", deposit, "руб.")
-print()
-print("Дата возврата:", return_date)
-print("Штраф за просрочку:", penalty, "руб.")
-print("Итого к оплате:", cost + penalty, "руб.")
-print("Статус аренды:", status)
+    client_id = input_int("ID клиента: ")
+    client = find_client_by_id(clients, client_id)
+    if client is None:
+        print("Клиент не найден.")
+        return
+
+    quantity = input_int("Количество: ")
+    start_date = input("Дата начала (ГГГГ-ММ-ДД): ")
+    end_date = input("Дата окончания (ГГГГ-ММ-ДД): ")
+
+    rental = create_rental(
+        rentals, equipment, client, quantity, start_date, end_date,
+    )
+    if rental is None:
+        print("Проверьте даты и количество свободного снаряжения.")
+        return
+    print("Аренда оформлена:", rental)
+
+
+def show_menu() -> None:
+    """Вывести список команд."""
+    print()
+    print("1 - каталог и наличие")
+    print("2 - оборудование по категории")
+    print("3 - поиск оборудования по названию")
+    print("4 - список клиентов")
+    print("5 - оформить аренду")
+    print("6 - закрыть аренду")
+    print("7 - список аренд")
+    print("0 - выход")
+
+
+def main() -> None:
+    """Загрузить данные, выполнить операции и сохранить результат."""
+    try:
+        items = load_equipment(EQUIPMENT_FILE)
+        clients = load_clients(CLIENTS_FILE)
+        rentals = load_rentals(RENTALS_FILE, items, clients)
+    except (OSError, ValueError, KeyError) as error:
+        print("Ошибка загрузки:", error)
+        return
+
+    print("Сервис аренды туристического оборудования")
+
+    while True:
+        show_menu()
+        choice = input("Выбор: ")
+        if choice == "1":
+            show_availability(rentals, items)
+        elif choice == "2":
+            category = input("Категория: ")
+            show_equipment(filter_by_category(items, category))
+        elif choice == "3":
+            query = input("Название: ")
+            show_equipment(find_equipment(items, query))
+        elif choice == "4":
+            show_clients(clients)
+        elif choice == "5":
+            create_new_rental(rentals, items, clients)
+        elif choice == "6":
+            rental_id = input_int("ID аренды: ")
+            if close_rental(rentals, rental_id):
+                print("Аренда закрыта.")
+            else:
+                print("Активная аренда с таким ID не найдена.")
+        elif choice == "7":
+            show_rentals(rentals)
+        elif choice == "0":
+            break
+        else:
+            print("Неизвестная команда.")
+
+    save_equipment(EQUIPMENT_FILE, items)
+    save_clients(CLIENTS_FILE, clients)
+    save_rentals(RENTALS_FILE, rentals)
+    print("Данные сохранены. До свидания!")
+
+
+if __name__ == "__main__":
+    main()
