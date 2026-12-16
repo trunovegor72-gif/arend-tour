@@ -4,13 +4,17 @@ from django.db.models import F, Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_date
+from django.views.generic import TemplateView
+
+from arend.mixins import DataMixin
 
 from .forms import PhotoForm
 from .models import Equipment
 
 
-def home(request):
-    return render(request, "home.html", {"title": "Главная"})
+class Home(DataMixin, TemplateView):
+    template_name = "home.html"
+    title = "Главная"
 
 
 def catalog(request):

@@ -4,10 +4,10 @@ from . import views
 
 app_name = "rentals"
 urlpatterns = [
+    path("", views.RentalList.as_view(), name="list"),
     path("stats/", views.stats, name="stats"),
-    path("", views.rentals, name="list"),
-    path("new/", views.create, name="create"),
-    path("<int:pk>/edit/", views.edit, name="edit"),
+    path("new/", views.RentalCreate.as_view(), name="create"),
+    path("<int:pk>/edit/", views.RentalUpdate.as_view(), name="edit"),
     path("<int:pk>/cancel/", views.cancel, name="cancel"),
-    path("<int:pk>/", views.detail, name="detail"),
+    path("<int:pk>/", views.RentalDetail.as_view(), name="detail"),
 ]

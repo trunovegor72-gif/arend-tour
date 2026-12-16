@@ -3,6 +3,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.urls import reverse
 
 
 class RentalQuerySet(models.QuerySet):
@@ -43,6 +44,9 @@ class Rental(models.Model):
             models.CheckConstraint(condition=models.Q(end_date__gt=models.F("start_date")),
                                    name="valid_rental_dates"),
         ]
+
+    def get_absolute_url(self):
+        return reverse("rentals:detail", args=[self.pk])
 
     def cost(self):
         days = (self.end_date - self.start_date).days

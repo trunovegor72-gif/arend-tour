@@ -3,10 +3,10 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from catalog.views import home
+from catalog.views import Home
 
 urlpatterns = [
-    path("", home, name="home"),
+    path("", Home.as_view(), name="home"),
     path("catalog/", include("catalog.urls")),
     path("rentals/", include("rentals.urls")),
     path("admin/", admin.site.urls),
