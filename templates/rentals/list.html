@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ title }}</h1>
+<form class="filters panel">
+  <input name="q" value="{{ request.GET.q }}" placeholder="Снаряжение или клиент">
+  <label><input type="checkbox" name="active" {% if request.GET.active %}checked{% endif %}> Только активные</label>
+  <select name="sort"><option value="">По дате</option><option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>По названию</option></select>
+  <button>Показать</button>
+</form>
 {% for row in rentals %}
   <article class="row">
-    <a href="{% url 'rentals:detail' row.id %}">№ {{ row.id }} · {{ row.item_name }}</a>
+    <a href="{% url 'rentals:detail' row.id %}">№ {{ row.id }} · {{ row.equipment.name }}</a>
     <span>{{ row.start_date }} — {{ row.end_date }}</span>
     {% if row.is_closed %}Завершена{% else %}Активна{% endif %}
   </article>
 {% empty %}
   <p>Аренд нет.</p>
 {% endfor %}
+{% include "pagination.html" %}
 {% endblock %}

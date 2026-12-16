@@ -28,3 +28,9 @@ small { color: #536e65 }
   nav { gap: 10px }
   main { margin-top: 20px }
 }
+input, select { font: inherit; background: white; color: inherit; border: 1px solid #b9c9c1;
+  border-radius: 6px; padding: 9px; width: 100%; min-width: 0 }
+.filters { align-items: end; gap: 12px }
+.filters label { flex: 1 1 145px; font-size: 14px }
+.filters input, .filters select { margin-top: 5px; height: 41px }
+.filters button { padding: 9px 16px }

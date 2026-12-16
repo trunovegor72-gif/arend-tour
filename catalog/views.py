@@ -1,10 +1,10 @@
-from contextlib import closing
-from datetime import date
+from django.core.paginator import Paginator
+from django.db.models import F, Q, Sum
+from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
+from django.utils.dateparse import parse_date
 
-from django.http import Http404
-from django.shortcuts import render
-
-from db.database import connect
+from .models import Equipment
 
 
 def home(request):
@@ -13,24 +13,30 @@ def home(request):
 
 def catalog(request):
     try:
-        day = date.fromisoformat(request.GET.get("date", ""))
+        day = parse_date(request.GET.get("date", "")) or timezone.localdate()
     except ValueError:
-        day = date.today()
-    with closing(connect()) as db:
-        items = db.execute("""
-            SELECT e.*, e.total_count - COALESCE(SUM(r.quantity), 0) AS free
-            FROM equipment e LEFT JOIN rentals r ON e.id = r.equipment_id
-              AND r.is_closed = 0 AND r.start_date <= ? AND r.end_date > ?
-            GROUP BY e.id HAVING free > 0 ORDER BY e.name
-        """, (day.isoformat(), day.isoformat())).fetchall()
+        day = timezone.localdate()
+    query = request.GET.get("q", "").strip()
+    category = request.GET.get("category", "")
+    orders = {"name": "name", "price": "price_per_day", "expensive": "-price_per_day"}
+    sort = request.GET.get("sort", "name")
+    busy = Q(rentals__is_closed=False, rentals__start_date__lte=day, rentals__end_date__gt=day)
+    items = Equipment.objects.annotate(
+        free=F("total_count") - Sum("rentals__quantity", filter=busy, default=0),
+    ).filter(free__gt=0)
+    if query:
+        items = items.filter(Q(name__icontains=query) | Q(name__icontains=query.capitalize()))
+    if category:
+        items = items.filter(category=category)
+    items = items.order_by(orders.get(sort, "name"), "pk")
+    page = Paginator(items, 6).get_page(request.GET.get("page"))
     return render(request, "catalog/list.html", {
-        "items": items, "title": "Каталог", "day": day,
+        "items": page, "page_obj": page, "title": "Каталог", "day": day,
+        "categories": Equipment.objects.order_by("category").values_list(
+            "category", flat=True).distinct(),
     })
 
 
 def detail(request, pk):
-    with closing(connect()) as db:
-        item = db.execute("SELECT * FROM equipment WHERE id = ?", (pk,)).fetchone()
-    if not item:
-        raise Http404
-    return render(request, "catalog/detail.html", {"item": item, "title": item["name"]})
+    item = get_object_or_404(Equipment, pk=pk)
+    return render(request, "catalog/detail.html", {"item": item, "title": item.name})

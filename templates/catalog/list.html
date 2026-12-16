@@ -1,15 +1,32 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ title }}</h1>
-<form class="filters">
-  <label>Свободно на <input type="date" name="date" value="{{ day|date:'Y-m-d' }}"></label>
-  <button>Показать</button>
+<form class="filters panel">
+  <label>Название<input name="q" value="{{ request.GET.q }}" placeholder="Например, палатка"></label>
+  <label>Свободно на<input type="date" name="date" value="{{ day|date:'Y-m-d' }}"></label>
+  <label>Категория
+    <select name="category">
+      <option value="">Все категории</option>
+      {% for cat in categories %}
+        <option {% if request.GET.category == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Сортировка
+    <select name="sort">
+      <option value="name">По названию</option>
+      <option value="price" {% if request.GET.sort == 'price' %}selected{% endif %}>Сначала дешевле</option>
+      <option value="expensive" {% if request.GET.sort == 'expensive' %}selected{% endif %}>Сначала дороже</option>
+    </select>
+  </label>
+  <button>Найти</button>
 </form>
 <div class="grid">
   {% for item in items %}
     {% include "catalog/card.html" %}
   {% empty %}
-    <p>Снаряжение не найдено.</p>
+    <p>На эту дату ничего не найдено.</p>
   {% endfor %}
 </div>
+{% include "pagination.html" %}
 {% endblock %}

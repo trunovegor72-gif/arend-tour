@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ title }}</h1>
+<p>Активных аренд — {{ totals.amount }}. Выдано единиц — {{ totals.units }}.</p>
 {% for group in groups %}
   <article class="row">{{ group.name }} <strong>Аренд — {{ group.amount }}</strong></article>
 {% empty %}<p>Аренд нет.</p>{% endfor %}
