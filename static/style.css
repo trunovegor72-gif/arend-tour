@@ -46,3 +46,8 @@ input, select { font: inherit; background: white; color: inherit; border: 1px so
 .photo { display: block; max-width: 100%; max-height: 260px; border-radius: 6px }
 .notice { padding: 10px 16px; background: #dceee0; border-radius: 8px }
 input[type=checkbox] { width: auto }
+nav button { padding: 0; background: none; color: #116354 }
+nav button:hover { background: none; text-decoration: underline }
+.auth { margin: 0 auto; max-width: 520px }
+.auth li { margin-bottom: 4px }
+nav a[aria-current] { border-bottom: 2px solid #126252 }

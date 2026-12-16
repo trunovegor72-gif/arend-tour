@@ -1,2 +1,2 @@
 def site(request):
-    return {"site_name": "АрендТур"}
+    return {"project_name": "АрендТур"}

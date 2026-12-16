@@ -7,7 +7,6 @@ from .models import Rental
 ORDERS = {
     "date": ("По дате", "-start_date"),
     "name": ("По названию", "equipment__name"),
-    "owner": ("По клиенту", "owner__display_name"),
 }
 
 
@@ -24,7 +23,8 @@ class RentalFilterForm(forms.Form):
         query = self.cleaned_data["q"]
         if query:
             rows = rows.filter(Q(equipment__name__icontains=query)
-                               | Q(owner__display_name__icontains=query))
+                               | Q(equipment__category__icontains=query)
+                               | Q(equipment__name__icontains=query.capitalize()))
         status = self.cleaned_data["status"]
         if status:
             rows = rows.filter(status=status)
@@ -35,7 +35,7 @@ class RentalFilterForm(forms.Form):
 class RentalForm(forms.ModelForm):
     class Meta:
         model = Rental
-        fields = ["equipment", "owner", "quantity", "start_date", "end_date"]
+        fields = ["equipment", "quantity", "start_date", "end_date"]
         widgets = {
             field: forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
             for field in ("start_date", "end_date")

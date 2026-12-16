@@ -4,7 +4,7 @@
 <h1>Аренда № {{ rental.id }}</h1>
 <article>
   <h2>{{ rental.equipment.name }} · {{ rental.quantity }} шт.</h2>
-  <p>{{ rental.owner }} · {{ rental.start_date }} — {{ rental.end_date }}</p>
+  <p>{{ rental.owner }} · {{ rental.start_date|date:"d.m.Y" }} — {{ rental.end_date|date:"d.m.Y" }}</p>
   <p>{{ rental.get_status_display }}</p>
   <strong>{{ rental.cost|floatformat:"-2" }} ₽</strong>
 </article>

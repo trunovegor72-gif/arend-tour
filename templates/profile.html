@@ -1,0 +1,6 @@
+{% extends "form.html" %}
+{% block content %}
+  <div class="auth">Логин · {{ user.username }}</div>
+  {{ block.super }}
+  <div class="auth"><a href="{% url 'password_change' %}">Изменить пароль</a></div>
+{% endblock %}

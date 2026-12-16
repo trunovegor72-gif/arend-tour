@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="narrow">
+  <h1>{{ title }}</h1>
+  <p>Аккаунт создан. Теперь можно войти на сайт.</p>
+  <a href="{% url 'login' %}">Войти</a>
+</div>
+{% endblock %}

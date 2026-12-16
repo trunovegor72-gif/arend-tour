@@ -48,7 +48,7 @@ def detail(request, slug):
     return render(request, "catalog/detail.html", {"item": item, "title": item.name})
 
 
-@permission_required("catalog.change_equipment", raise_exception=True)
+@permission_required("catalog.upload_photo", raise_exception=True)
 def photo(request, slug):
     item = get_object_or_404(Equipment, slug=slug)
     form = PhotoForm(request.POST or None, request.FILES or None, instance=item)

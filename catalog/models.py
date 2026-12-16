@@ -23,6 +23,7 @@ class Equipment(models.Model):
 
     class Meta:
         ordering = ["name"]
+        permissions = [("upload_photo", "Может менять фото снаряжения")]
         verbose_name = "снаряжение"
         verbose_name_plural = "Снаряжение"
 

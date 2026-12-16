@@ -1,0 +1,7 @@
+{% extends "form.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+  {% if next %}<p class="auth">Для доступа к странице войдите в аккаунт.</p>{% endif %}
+  {% with button="Войти" title="Вход" %}{{ block.super }}{% endwith %}
+  <div class="auth"><a href="{% url 'password_reset' %}">Забыли пароль?</a></div>
+{% endblock %}

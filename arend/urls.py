@@ -9,6 +9,7 @@ urlpatterns = [
     path("", Home.as_view(), name="home"),
     path("catalog/", include("catalog.urls")),
     path("rentals/", include("rentals.urls")),
+    path("users/", include("users.urls")),
     path("admin/", admin.site.urls),
 ]
 

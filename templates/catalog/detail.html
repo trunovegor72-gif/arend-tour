@@ -9,7 +9,7 @@
 </article>
 <div class="actions">
   <a class="button" href="{% url 'rentals:create' %}?equipment={{ item.id }}">Оформить аренду</a>
-  {% if perms.catalog.change_equipment %}
+  {% if perms.catalog.upload_photo %}
     <a href="{% url 'catalog:photo' item.slug %}">Изменить фото</a>
   {% endif %}
 </div>
