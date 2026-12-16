@@ -3,8 +3,8 @@
 <a href="{% url 'rentals:list' %}">← Аренды</a>
 <h1>Аренда № {{ rental.id }}</h1>
 <article>
-  <h2>{{ rental.equipment.name }} · {{ rental.quantity }} шт.</h2>
-  <p>{{ rental.client.name }} · {{ rental.start_date }} — {{ rental.end_date }}</p>
+  <h2>{{ rental.item_name }} · {{ rental.quantity }} шт.</h2>
+  <p>{{ rental.client_name }} · {{ rental.start_date }} — {{ rental.end_date }}</p>
   <p>{% if rental.is_closed %}Завершена{% else %}Активна{% endif %}</p>
   <strong>{{ rental.cost|floatformat:"-2" }} ₽</strong>
 </article>

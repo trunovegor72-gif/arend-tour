@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ title }}</h1>
+<form class="filters">
+  <label>Свободно на <input type="date" name="date" value="{{ day|date:'Y-m-d' }}"></label>
+  <button>Показать</button>
+</form>
 <div class="grid">
   {% for item in items %}
     {% include "catalog/card.html" %}

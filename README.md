@@ -39,3 +39,5 @@
 ПР5. Установите зависимости командой python -m pip install -r requirements.txt. Запуск сайта: python manage.py runserver. Главная — /, каталог — /catalog/, аренды — /rentals/. Для карточки добавьте номер к адресу списка.
 
 ПР6. Страницы наследуют templates/base.html. Навигация в nav.html, стили, рисунок и скрипт — в static/.
+
+ПР7. python -m db.import_json создаёт data/arend.sqlite по схеме sql/schema.sql и переносит данные. В sql/queries.sql десять запросов. Каталог показывает остаток на дату, /rentals/stats/ — спрос на снаряжение.

@@ -1,5 +1,5 @@
 <article>
   <small>{{ item.category }}</small>
   <h2><a href="{% url 'catalog:detail' item.id %}">{{ item.name }}</a></h2>
-  {{ item.price_per_day|floatformat:"-2" }} ₽/сутки
+  {{ item.price_per_day|floatformat:"-2" }} ₽/сутки · Свободно {{ item.free }} шт.
 </article>
