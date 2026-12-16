@@ -8,4 +8,13 @@
   <p>{{ rental.get_status_display }}</p>
   <strong>{{ rental.cost|floatformat:"-2" }} ₽</strong>
 </article>
+{% if rental.status == "active" %}
+  <div class="actions">
+    <a class="button" href="{% url 'rentals:edit' rental.pk %}">Редактировать</a>
+    <form method="post" action="{% url 'rentals:cancel' rental.pk %}">
+      {% csrf_token %}
+      <button class="cancel">Отменить аренду</button>
+    </form>
+  </div>
+{% endif %}
 {% endblock %}

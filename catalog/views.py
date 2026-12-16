@@ -1,9 +1,11 @@
+from django.contrib.auth.decorators import permission_required
 from django.core.paginator import Paginator
 from django.db.models import F, Q, Sum
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 
+from .forms import PhotoForm
 from .models import Equipment
 
 
@@ -40,3 +42,13 @@ def catalog(request):
 def detail(request, slug):
     item = get_object_or_404(Equipment, slug=slug)
     return render(request, "catalog/detail.html", {"item": item, "title": item.name})
+
+
+@permission_required("catalog.change_equipment", raise_exception=True)
+def photo(request, slug):
+    item = get_object_or_404(Equipment, slug=slug)
+    form = PhotoForm(request.POST or None, request.FILES or None, instance=item)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect(item)
+    return render(request, "form.html", {"form": form, "title": "Фото снаряжения"})

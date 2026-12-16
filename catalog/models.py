@@ -6,6 +6,7 @@ from django.urls import reverse
 class Equipment(models.Model):
     name = models.CharField("Название", max_length=100)
     slug = models.SlugField("Адрес", allow_unicode=True, unique=True, max_length=120)
+    image = models.ImageField("Фото", upload_to="equipment/", blank=True)
     category = models.CharField("Категория", max_length=60)
     price_per_day = models.DecimalField("Цена за сутки", max_digits=8, decimal_places=2,
                                         validators=[MinValueValidator(1)])

@@ -1,20 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>{{ title }}</h1>
+<div class="row heading">
+  <h1>{{ title }}</h1>
+  <a class="button" href="{% url 'rentals:create' %}">Оформить аренду</a>
+</div>
 <form class="filters panel">
-  <label>Поиск<input name="q" value="{{ request.GET.q }}" placeholder="Снаряжение или клиент"></label>
-  <label>Статус<select name="status">
-    <option value="">Все</option>
-    {% for key, label in statuses %}
-      <option value="{{ key }}" {% if request.GET.status == key %}selected{% endif %}>{{ label }}</option>
-    {% endfor %}
-  </select></label>
-  <label>Сортировка<select name="sort">
-    <option value="date">По дате</option>
-    <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>По названию</option>
-    <option value="owner" {% if request.GET.sort == 'owner' %}selected{% endif %}>По клиенту</option>
-  </select></label>
+  {% for field in form %}
+    <label>{{ field.label }}{{ field }}{{ field.errors }}</label>
+  {% endfor %}
   <button>Показать</button>
+  <a href="{% url 'rentals:list' %}">Сбросить</a>
 </form>
 {% for row in rentals %}
   <article class="row">
