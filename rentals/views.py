@@ -1,19 +1,17 @@
 from django.http import Http404
-from django.utils.html import format_html, format_html_join
+from django.shortcuts import render
 
-from arend.pages import data, page
+from arend.pages import data
 
 
 def rentals(request):
     _, rows = data()
-    links = format_html_join("", '<p><a href="/rentals/{}/">{}</a></p>',
-                             ((row.id, row) for row in rows))
-    return page("Аренды", links)
+    return render(request, "rentals/list.html", {"rentals": rows, "title": "Аренды"})
 
 
 def detail(request, pk):
     _, rows = data()
     for row in rows:
         if row.id == pk:
-            return page("Аренда", format_html("<p>{}</p>", row))
+            return render(request, "rentals/detail.html", {"rental": row, "title": "Аренда"})
     raise Http404

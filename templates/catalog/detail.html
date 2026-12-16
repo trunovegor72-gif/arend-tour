@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{% url 'catalog:list' %}">← Каталог</a>
+<h1>{{ item.name }}</h1>
+<article>
+  <p>{{ item.category }} · Всего {{ item.total_count }} шт.</p>
+  <strong>{{ item.price_per_day|floatformat:"-2" }} ₽/сутки</strong>
+</article>
+{% endblock %}

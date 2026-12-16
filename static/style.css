@@ -1,0 +1,30 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f6f1; font: 16px/1.45 Arial, sans-serif; color: #1a322f }
+header, article, .panel { background: white; border: 1px solid #dce3db }
+nav, main { width: min(94%, 1020px); margin: auto }
+nav, .row, .actions, .filters { display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+nav { padding: 16px 0; font-size: 15px }
+.brand { font-size: 22px; font-weight: bold; margin-right: auto; letter-spacing: -1px }
+a { color: #116354; text-decoration: none }
+a:hover { text-decoration: underline }
+main { margin: 30px auto }
+h1, h2 { line-height: 1.15; margin: 12px 0 20px }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -1px }
+h2 { font-size: 20px }
+.hero { background: #e2ece0; border-radius: 18px; display: flex; align-items: center; overflow: hidden }
+.hero div { padding: 4%; flex: 1 }
+.hero img { width: 47%; align-self: stretch; object-fit: cover }
+.hero p { margin-bottom: 24px }
+.button, button { display: inline-block; font: inherit; color: white; background: #126252;
+  padding: 10px 16px; border: 0; border-radius: 7px; cursor: pointer }
+.button:hover, button:hover { background: #0c493e; text-decoration: none }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px,100%),1fr)); gap: 14px }
+article, .panel { border-radius: 12px; padding: 20px; margin-bottom: 12px }
+small { color: #536e65 }
+.row { justify-content: space-between; padding: 14px 18px }
+@media (max-width: 640px) {
+  .hero { flex-direction: column-reverse }
+  .hero img { width: 100%; max-height: 185px }
+  nav { gap: 10px }
+  main { margin-top: 20px }
+}

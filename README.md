@@ -37,3 +37,5 @@
 ПР3. Запуск: python main.py. В models.py описаны Equipment, Client и Rental. Аренда от семи суток даёт скидку 10 %. Загрузка и сохранение объектов в JSON — в storage.py.
 
 ПР5. Установите зависимости командой python -m pip install -r requirements.txt. Запуск сайта: python manage.py runserver. Главная — /, каталог — /catalog/, аренды — /rentals/. Для карточки добавьте номер к адресу списка.
+
+ПР6. Страницы наследуют templates/base.html. Навигация в nav.html, стили, рисунок и скрипт — в static/.

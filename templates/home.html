@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Прокат туристического снаряжения</h1>
+    <p>Палатки, рюкзаки и спальники с оплатой за сутки.</p>
+    <a class="button" href="{% url 'catalog:list' %}">Выбрать снаряжение</a>
+  </div>
+  <img src="{% static 'camp.svg' %}" alt="Палатка в горах">
+</section>
+{% endblock %}
