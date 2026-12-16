@@ -5,7 +5,25 @@ from django.core.validators import MinValueValidator
 from django.db import models
 
 
+class RentalQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(status=Rental.Status.ACTIVE)
+
+    def overlapping(self, start, end):
+        return self.active().filter(start_date__lt=end, end_date__gt=start)
+
+    def with_details(self):
+        return self.select_related("equipment", "owner")
+
+
 class Rental(models.Model):
+    class Status(models.TextChoices):
+        ACTIVE = "active", "Активна"
+        CANCELLED = "cancelled", "Отменена"
+        COMPLETED = "completed", "Завершена"
+
+    objects = RentalQuerySet.as_manager()
+
     equipment = models.ForeignKey("catalog.Equipment", on_delete=models.PROTECT,
                                   related_name="rentals", verbose_name="Снаряжение")
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
@@ -14,7 +32,8 @@ class Rental(models.Model):
                                            validators=[MinValueValidator(1)])
     start_date = models.DateField("Дата выдачи")
     end_date = models.DateField("Дата возврата")
-    is_closed = models.BooleanField("Завершена", default=False)
+    status = models.CharField("Статус", max_length=12, choices=Status.choices,
+                              default=Status.ACTIVE)
 
     class Meta:
         ordering = ["-start_date", "-pk"]

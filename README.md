@@ -43,3 +43,5 @@
 ПР7. python -m db.import_json создаёт data/arend.sqlite по схеме sql/schema.sql и переносит данные. В sql/queries.sql десять запросов. Каталог показывает остаток на дату, /rentals/stats/ — спрос на снаряжение.
 
 ПР9. База сайта — db.sqlite3. Выполните python manage.py migrate и python manage.py import_data. Таблицы ПР7 остаются в data/arend.sqlite. Связи, поиск, сортировка, остатки и статистика теперь работают через ORM.
+
+ПР10. В /admin/ доступны поиск, фильтры и аренды в карточке оборудования. Создание администратора: python manage.py createsuperuser. Для проверки SQL перед запуском задайте в PowerShell $env:SHOW_TOOLBAR='1'.

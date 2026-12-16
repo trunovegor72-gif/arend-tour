@@ -34,6 +34,7 @@ TEMPLATES = [{
     "OPTIONS": {
         "context_processors": [
             "django.template.context_processors.request",
+            "arend.context.site",
             "django.contrib.auth.context_processors.auth",
             "django.contrib.messages.context_processors.messages",
         ],
@@ -51,3 +52,8 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+if DEBUG and os.getenv("SHOW_TOOLBAR") == "1":
+    INSTALLED_APPS.append("debug_toolbar")
+    MIDDLEWARE.insert(1, "debug_toolbar.middleware.DebugToolbarMiddleware")
+    INTERNAL_IPS = ["127.0.0.1"]

@@ -11,7 +11,7 @@ from users.models import User
 def test_rental_crud():
     owner = User.objects.create_user("test")
     item = Equipment.objects.create(
-        name="Тент", category="Тенты", price_per_day=100, total_count=3,
+        name="Тент", slug="tent", category="Тенты", price_per_day=100, total_count=3,
     )
     rental = Rental.objects.create(owner=owner, equipment=item, start_date=date(2026, 9, 1),
                                    end_date=date(2026, 9, 8))

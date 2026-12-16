@@ -5,7 +5,7 @@
 <article>
   <h2>{{ rental.equipment.name }} · {{ rental.quantity }} шт.</h2>
   <p>{{ rental.owner }} · {{ rental.start_date }} — {{ rental.end_date }}</p>
-  <p>{% if rental.is_closed %}Завершена{% else %}Активна{% endif %}</p>
+  <p>{{ rental.get_status_display }}</p>
   <strong>{{ rental.cost|floatformat:"-2" }} ₽</strong>
 </article>
 {% endblock %}

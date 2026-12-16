@@ -20,7 +20,7 @@ def catalog(request):
     category = request.GET.get("category", "")
     orders = {"name": "name", "price": "price_per_day", "expensive": "-price_per_day"}
     sort = request.GET.get("sort", "name")
-    busy = Q(rentals__is_closed=False, rentals__start_date__lte=day, rentals__end_date__gt=day)
+    busy = Q(rentals__status="active", rentals__start_date__lte=day, rentals__end_date__gt=day)
     items = Equipment.objects.annotate(
         free=F("total_count") - Sum("rentals__quantity", filter=busy, default=0),
     ).filter(free__gt=0)
@@ -37,6 +37,6 @@ def catalog(request):
     })
 
 
-def detail(request, pk):
-    item = get_object_or_404(Equipment, pk=pk)
+def detail(request, slug):
+    item = get_object_or_404(Equipment, slug=slug)
     return render(request, "catalog/detail.html", {"item": item, "title": item.name})

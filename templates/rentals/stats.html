@@ -1,8 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ title }}</h1>
-<p>Активных аренд — {{ totals.amount }}. Выдано единиц — {{ totals.units }}.</p>
+<div class="grid">
+  <article>Активных <strong>{{ totals.active }}</strong></article>
+  <article>Завершённых <strong>{{ totals.completed }}</strong></article>
+  <article>Отменённых <strong>{{ totals.cancelled }}</strong></article>
+</div>
+<h2>Аренды по снаряжению без отмен</h2>
 {% for group in groups %}
-  <article class="row">{{ group.name }} <strong>Аренд — {{ group.amount }}</strong></article>
+  <article class="row">{{ group.name }} <strong>{{ group.amount }}</strong></article>
 {% empty %}<p>Аренд нет.</p>{% endfor %}
+<small>Всего в прокате {{ stock.units }} ед. снаряжения</small>
 {% endblock %}
