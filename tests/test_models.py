@@ -1,4 +1,8 @@
-"""Тесты объектной модели сервиса аренды оборудования."""
+import pytest
+from decimal import Decimal
+
+from catalog.models import Equipment as DjangoEquipment
+from rentals.models import Rental as DjangoRental
 
 from models import (
     Client,
@@ -169,3 +173,47 @@ def test_invalid_dates():
         )
         assert result is None
     assert rows == []
+
+
+@pytest.mark.django_db
+def test_django_equipment_and_rental_creation(owner, dates):
+    equipment = DjangoEquipment.objects.create(
+        name="Палатка",
+        slug="tent-test",
+        category="Палатки",
+        price_per_day=Decimal("500.00"),
+        total_count=5,
+    )
+
+    rental = DjangoRental.objects.create(
+        equipment=equipment,
+        owner=owner,
+        quantity=2,
+        **dates,
+    )
+
+    equipment.refresh_from_db()
+    rental.refresh_from_db()
+
+    #сохранение объектов
+    assert DjangoEquipment.objects.filter(pk=equipment.pk).exists()
+    assert DjangoRental.objects.filter(pk=rental.pk).exists()
+
+    assert equipment.name == "Палатка"
+    assert equipment.slug == "tent-test"
+    assert equipment.category == "Палатки"
+    assert equipment.price_per_day == Decimal("500.00")
+    assert equipment.total_count == 5
+    assert equipment.daily_value == Decimal("2500.00")
+
+    assert rental.quantity == 2
+    assert rental.start_date == dates["start_date"]
+    assert rental.end_date == dates["end_date"]
+    assert rental.status == DjangoRental.Status.ACTIVE
+
+    #связи моделей
+    assert rental.equipment == equipment
+    assert rental.owner == owner
+    assert rental in equipment.rentals.all()
+
+    assert str(equipment) == "Палатка"
