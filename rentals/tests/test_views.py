@@ -48,3 +48,12 @@ def test_pagination(logged, item, owner, dates):
     response = logged.get(reverse("rentals:list"), {"status": "cancelled", "sort": "name"})
     assert len(response.context["rentals"]) == 5
     assert "status=cancelled&amp;sort=name&amp;page=2" in response.content.decode()
+
+def test_other_user_rental_list(client, other, other_rental):
+    client.force_login(other)
+
+    response = client.get(reverse("rentals:list"))
+
+    assert response.status_code == 200
+    assert other_rental in response.context["rentals"]
+    assert other_rental.owner == other

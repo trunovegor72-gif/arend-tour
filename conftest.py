@@ -41,3 +41,12 @@ def rental(owner, item, dates):
 def logged(client, owner):
     client.force_login(owner)
     return client
+
+@pytest.fixture
+def other_rental(other, item, dates):
+    return Rental.objects.create(
+        owner=other,
+        equipment=item,
+        quantity=1,
+        **dates,
+    )
