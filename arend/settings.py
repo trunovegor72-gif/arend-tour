@@ -51,6 +51,7 @@ LOGIN_REDIRECT_URL = "rentals:list"
 LOGOUT_REDIRECT_URL = "home"
 EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
+DEFAULT_FROM_EMAIL = "webmaster@localhost"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation." + name}
     for name in ("MinimumLengthValidator", "CommonPasswordValidator", "NumericPasswordValidator")
