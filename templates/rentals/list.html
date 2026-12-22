@@ -4,6 +4,7 @@
   <h1>{{ title }}</h1>
   <a class="button" href="{% url 'rentals:create' %}">Оформить аренду</a>
 </div>
+<p>{{ text }}</p>
 <form class="filters panel">
   {% for field in form %}
     <label>{{ field.label }}{{ field }}{{ field.errors }}</label>

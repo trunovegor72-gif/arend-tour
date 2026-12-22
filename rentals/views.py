@@ -27,8 +27,9 @@ class RentalList(OwnerMixin, ListView):
         return self.form.apply(super().get_queryset())
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(form=self.form, **kwargs)
-
+        context = super().get_context_data(form=self.form, **kwargs)
+        context["text"] = "Проверка контекста"
+        return context
 
 class RentalDetail(OwnerMixin, DetailView):
     title = "Аренда"
